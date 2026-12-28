@@ -79,13 +79,31 @@ See [`examples/node-client.mjs`](examples/node-client.mjs). No dependencies are 
 
 See [`examples/python-client.py`](examples/python-client.py). Uses only the standard library.
 
+### GPU price sourcing agents (runnable examples)
+
+Two small agent-style examples show the complete flow: take a GPU requirement, call `search_gpu_prices` for both on-demand and Spot quotes, print provider / price / region / memory / timestamp / source link, compare only like-for-like pairs (same provider, region and GPU memory), and state the Spot caveat. Neither example places an order or needs an API key.
+
+- **Python (standard library):**
+  ```bash
+  python3 examples/python-gpu-price-agent/agent.py --gpu H100 --limit 3
+  python3 examples/python-gpu-price-agent/agent.py --gpu A100 --billing ondemand --region US --max-price 2.5
+  ```
+- **TypeScript (Node.js 22.6+ with type stripping; Node 23+ can drop the flag):**
+  ```bash
+  node --experimental-strip-types examples/typescript-gpu-price-agent/agent.ts --gpu H100 --limit 3
+  node --experimental-strip-types examples/typescript-gpu-price-agent/agent.ts --gpu A100 --provider runpod --billing spot
+  ```
+
+Options: `--gpu`, `--billing both|ondemand|spot`, `--provider`, `--region`, `--limit` (1–10 per mode), `--max-price` (client-side filter), `--endpoint`. Prices are public list rates normalized to USD per single GPU-hour; Spot is interruptible and is not a guaranteed on-demand price. Different regions, GPU memory or host configurations are not directly interchangeable.
+
 ## Links
 
 - **Connection page:** https://tensorfare.com/mcp
 - **Live price comparison:** https://tensorfare.com/gpu-list
 - **Methodology:** https://tensorfare.com/methodology
 - **Public API docs:** https://tensorfare.com/api-docs
-- **Public dataset:** https://github.com/starzx/tensorfare-gpu-price-index
+- **Open dataset page:** https://tensorfare.com/datasets/gpu-cloud-pricing
+- **Public dataset repo:** https://github.com/starzx/tensorfare-gpu-price-index
 - **Official MCP Registry:** https://registry.modelcontextprotocol.io/v0/servers?search=com.tensorfare%2Fgpu-prices
 - **Glama connector:** https://glama.ai/mcp/connectors/com.tensorfare/gpu-prices
 
