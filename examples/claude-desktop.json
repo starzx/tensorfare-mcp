@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tensorfare": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://tensorfare.com/mcp"]
+    }
+  }
+}
